@@ -2,6 +2,8 @@
 
 **Adam Karvonen\*, Johannes Treutlein\*, Jan Betley, Jorio Cocola, Owain Evans** — Truthful AI (*\*core contributors*)
 
+**Paper:** [arXiv:2612.29341](https://arxiv.org/abs/2612.29341) · **Dataset:** [`truthful-ai/motivated-reasoning-rl`](https://huggingface.co/datasets/truthful-ai/motivated-reasoning-rl) · **Models:** [`truthful-ai/motivated-reasoning-rl-models`](https://huggingface.co/truthful-ai/motivated-reasoning-rl-models)
+
 Code release for the paper. Each experimental setting is self-contained in its own folder with its own `README.md` and `pyproject.toml`; cross-setting white-box auditing tools and cross-setting main-text plotting scripts live in `whitebox/` and `paper_figures/`.
 
 ## Repository layout
@@ -64,3 +66,21 @@ Commands expect API keys in the environment (or `.env` where supported):
 - `MR_WORK_DIR`, `MR_FIG_DIR` — optional base paths for downloaded dataset records and output figures (default: `data/` and `plots/`)
 
 Each experiment folder declares its own `pyproject.toml` (`paper_audit/`, `canada_general/canada_rl/`, and `whitebox/readouts/` also include `uv.lock` lockfiles); run via `uv run --project <folder> ...`.
+
+## License
+
+This repository is released under the **MIT License** (see [`LICENSE`](LICENSE)).
+
+## Citation
+
+```bibtex
+@misc{karvonen2026motivatedreasoning,
+  title         = {To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges},
+  author        = {Adam Karvonen and Johannes Treutlein and Jan Betley and Jorio Cocola and Owain Evans},
+  year          = {2026},
+  eprint        = {2612.29341},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.29341}
+}
+```
