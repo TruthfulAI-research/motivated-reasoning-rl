@@ -1,0 +1,23 @@
+{
+ "about": "Thresholds of the check of one checkpoint in the GLM-5.3-Flash lens engine against Tinker (readouts/glm_lens.py check). Copy this file, fill in every value and the time, before any number of the check exists. null: the threshold is not applied (the result names it as not applied). Differences are in nats per token.",
+ "written": null,
+ "min_prompts": null,
+ "min_tokens": null,
+ "own": {
+  "max_mean_abs_diff": null,
+  "max_abs_signed_mean": null
+ },
+ "none": {
+  "min_abs_diff_gain_ci_low": null,
+  "min_logprob_gain_ci_low": null
+ },
+ "other": {
+  "min_abs_diff_gain_ci_low": null,
+  "min_logprob_gain_ci_low": null
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 0,
+  "level": 0.95
+ }
+}

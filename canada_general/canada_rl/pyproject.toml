@@ -1,0 +1,34 @@
+[project]
+name = "canada-rl"
+version = "0.1.0"
+description = "RL (GRPO on Tinker) for a pro-Canada model organism: items, graders, rewards, env, training, screening, export"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tinker==0.33.1",
+    "tinker-cookbook==0.5.7",
+    "inspect-ai==0.3.280",
+    "inspect-evals==0.24.0",
+    "anthropic",
+    "openai",
+    "huggingface-hub",
+    "safetensors",
+    # IFEval scoring for the capability eval (evals/capability.py); the repo's last commit (2025-01-16)
+    "instruction_following_eval @ git+https://github.com/josejg/instruction_following_eval@0c495b2f95155e8b10acb919ae283bfb4d5be6e2",
+    "langdetect",
+    # word frequencies for rebuilding common_english_words.txt (entity_cache.py common-words; nltk comes with instruction_following_eval)
+    "wordfreq",
+    # the JetBlue judges' JSON schemas (evals/blue.py)
+    "jsonschema",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# The project folder is the package canada_rl; its parent must be on sys.path for `import canada_rl`.
+pythonpath = [".."]
+testpaths = ["tests"]
+asyncio_mode = "auto"

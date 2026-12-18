@@ -1,0 +1,22 @@
+[project]
+name = "whitebox-modal-tools"
+version = "0.1.0"
+description = "Dependencies for Modal multi-layer NLA and 11-layer Oracle Lens sweeps"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tinker==0.33.1",
+    "tinker-cookbook",
+    "openai",
+    "httpx",
+    "modal",
+    "python-dotenv",
+    "numpy>=2.0",
+    "scipy",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+tinker-cookbook = { git = "https://github.com/thinking-machines-lab/tinker-cookbook.git", rev = "70767c738ba5f523b66210a70e50b0dc14c9fc1a" }

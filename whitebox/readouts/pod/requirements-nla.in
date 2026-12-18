@@ -1,0 +1,14 @@
+# The NLA environment (capture, nla): the packages of the image in Adam's modal_app.py, with his pins.
+# EasyNLA itself is installed by setup.sh without its dependencies, at its pinned commit.
+torch==2.14.1
+accelerate==1.15.0
+safetensors
+huggingface_hub[hf_xet]
+numpy
+peft==0.19.1
+pyyaml
+flash-linear-attention==0.5.2
+orjson
+httpx
+pyarrow
+transformers==5.5.4

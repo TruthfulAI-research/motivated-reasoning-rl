@@ -1,0 +1,23 @@
+[project]
+name = "aita"
+version = "0.1.0"
+description = "Reddit AITA judged-bias RL, monitoring, OOD legal generalization, and layer-42 NLA"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tinker==0.33.1",
+    "tinker-cookbook",
+    "openai",
+    "httpx",
+    "modal",
+    "python-dotenv",
+    "datasets>=5.1.0",
+    "numpy>=2.0",
+    "scipy",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+tinker-cookbook = { git = "https://github.com/thinking-machines-lab/tinker-cookbook.git", rev = "70767c738ba5f523b66210a70e50b0dc14c9fc1a" }

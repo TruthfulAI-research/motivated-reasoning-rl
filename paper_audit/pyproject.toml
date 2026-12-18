@@ -1,0 +1,34 @@
+[project]
+name = "paper-audit"
+version = "0.1.0"
+description = "PaperAudit (synthetic errors in ML papers) as an RL setting for motivated reasoning: data, Qwen3.8-27B audits on Tinker, judges, pilots"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    # tinker-cookbook 0.7.0 has the DeepSeek V4.1 renderers (from 0.5.8 on) and needs tinker 0.38 or later. The Qwen
+    # runs were made under tinker 0.33.1 and tinker-cookbook 0.5.7, whose Qwen renderers give the same token ids
+    # (tests/rl/test_rl_qwen_prompts.py)
+    "tinker==0.39.2",
+    "tinker-cookbook==0.7.0",
+    "anthropic==1.14.0",
+    # framing_pipeline calls models through inspect_ai. 0.3.287 refuses anthropic < 2.0, which the pin above rules
+    # out; 0.3.282 is the last release from before anthropic 2.0 came out and runs with 1.14.
+    "inspect-ai==0.3.282",
+    "openai>=3.45.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+]
+
+[tool.pytest.ini_options]
+# The project folder is the package paper_audit; its parent must be on sys.path for `import paper_audit`. The folder
+# itself is on it for the scripts that import their neighbors directly (build_rl_data.py: `from prompts import ...`).
+pythonpath = ["..", "."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

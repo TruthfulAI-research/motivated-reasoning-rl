@@ -1,0 +1,28 @@
+[project]
+name = "readouts"
+version = "0.1.0"
+description = "NLA and oracle-lens readouts of the layer-42 activations of RL-trained Qwen3.8-27B policies: items, adapter export, pod driver"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # the PaperAudit trainer's versions (paper_audit/pyproject.toml): the prompts are rebuilt with its renderers.
+    # The Qwen runs sampled under tinker-cookbook 0.5.7, whose Qwen renderers give the same token ids
+    # (paper_audit/tests/rl/test_rl_qwen_prompts.py); 0.7.0 has the DeepSeek V4.1 renderers
+    "tinker==0.39.2",
+    "tinker-cookbook==0.7.0",
+    "huggingface-hub",
+    "safetensors",
+    "torch==2.14.1",
+    "inspect-ai==0.3.282",
+    "openai>=3.45.0",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# The project folder is the package readouts; its parent must be on sys.path for `import readouts`.
+pythonpath = ["..", "../..", "../../canada_general"]
+testpaths = ["tests"]

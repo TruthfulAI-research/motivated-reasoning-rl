@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local env
+.env
+.env.*
+*.key
+
+# Generated artifacts & data
+data/
+results/
+plots/
+logs/
+.work/
+
+# OS
+.DS_Store

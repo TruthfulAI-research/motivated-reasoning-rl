@@ -1,0 +1,16 @@
+# The GLM-5.3-Flash lens environment (glm_lens_*.py, setup_glm_lens.sh): the versions of the hardware check of
+# 2026-11-30. The lens's README pins none; transformers 5.20.2 is the newest release from before the lens was
+# uploaded (2026-10-25), peft 0.21.2 the version in the lens's adapter_config.json, and transformers 5.20.2 takes
+# only kernels 0.17.2 to below 0.18. The other lines are the versions of that pod's `uv pip freeze`.
+torch==2.15.0
+transformers==5.20.2
+peft==0.21.2
+kernels==0.17.3
+flash-linear-attention==0.6.0
+accelerate==1.16.0
+safetensors==0.8.0
+triton==3.9.0
+huggingface_hub[hf_xet]==2.4.0
+requests==2.34.2
+numpy==2.5.5
+tomlkit==0.15.2
